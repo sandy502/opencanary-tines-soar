@@ -1,12 +1,15 @@
 # Opencanary-Tines-SOAR
 
+
 An end-to-end deception and SOAR alerting workflow built on macOS using **OpenCanary** as a decoy service and **Tines** to ingest, parse, filter, and alert on suspicious interactions.
+
 
 > **Current Scope Note:** This lab runs OpenCanary locally on macOS (HTTP decoy on port `8080`, HTTP proxy on port `8081`) and uses a free Tines workspace (which does not include the Cases API), so automated notifications are delivered via **Send Email** rather than Tines Cases.
 
 ---
 
 ## Architecture & Data Flow
+
 
 ```
 +-------------------------------------------------------------------+
@@ -27,14 +30,24 @@ An end-to-end deception and SOAR alerting workflow built on macOS using **OpenCa
 
 ```
 
+
+
 ## Project Structure
+
 
 Plaintext
 
-opencanary-tines-soar/
-├── .gitignore          # Excludes virtual environments, logs, and secrets
-├── README.md           # Full setup, Tines configuration, and testing guide
-└── opencanary.conf     # Sanitized OpenCanary config (ports 8080/8081 + placeholder URL)
+**opencanary-tines-soar/**
+
+**├── .gitignore          # Excludes virtual environments, logs, and secrets**
+
+**├── README.md           # Full setup, Tines configuration, and testing guide**
+
+**└── opencanary.conf     # Sanitized OpenCanary config (ports 8080/8081 + placeholder URL)**
+
+
+
+---
 
 
 
@@ -46,7 +59,7 @@ Copy **opencanary.conf** to **/etc/opencanaryd/opencanary.conf** (or the config 
 
 Plaintext
 
-# https://<your-tines-tenant>[.tines.com/webhook/](https://.tines.com/webhook/)<your-webhook-id>
+**https://<your-tines-tenant>[.tines.com/webhook/](https://.tines.com/webhook/)<your-webhook-id>**
 
 with your actual Tines Webhook URL.
 
@@ -61,8 +74,14 @@ Start OpenCanary:
 Run in foreground development mode while testing:
 
 Bash
+
 opencanaryd --dev
+
 (Optional: once verified, you can start/stop it as a daemon with opencanaryd --start and opencanaryd --stop.)
+
+
+---
+
 
 **Step 2: Tines SOAR Configuration**
 
@@ -129,6 +148,9 @@ When a client sends a login attempt to the HTTP decoy on port 8080, OpenCanary e
 }**
 
 
+---
+
+
 **Step 3: Testing the Pipeline**
 
 Send a test HTTP POST login probe to the decoy on port 8080:
@@ -144,6 +166,9 @@ Bash
 - Confirm Trigger allows 3001 through (while filtering out 1001 heartbeats).
 
 Confirm Send Email delivers the alert with resolved values instead of literal =event_transform... text. You can also re-emit a 3001 event from the Trigger action's Events tab while tuning the email layout.
+
+
+
 
 ## Future Enhancements
 
