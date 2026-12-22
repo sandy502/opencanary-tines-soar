@@ -1,7 +1,21 @@
 # Opencanary-Tines-Security-Workflow
 
 
-An end-to-end deception and SOAR alerting workflow built on macOS using **OpenCanary** as a decoy service and **Tines** to ingest, parse, filter, and alert on suspicious interactions.
+A deception and alerting workflow built using **OpenCanary** as a decoy service and **Tines** to ingest, parse, filter, and alert on suspicious interactions.
+
+## What Did I Build?
+
+Imagine your house has a real front door, and you also put up a **fake "Admin Login" door** in the hallway that leads nowhere.
+
+* Normal people never touch that fake door.
+* If a hacker or automated bot knocks on it and types a username and password, **nothing real is exposed** instead, a silent alarm goes off.
+* That alarm travels to an automation tool (**Tines**), filters out normal startup noise, and sends you a **clean email alert** saying who tried to get in, which fake door they hit, and what credentials they tried.
+* Obv, used copilot for a little help in this.
+
+Right now, the project is working end-to-end:
+1. **OpenCanary** runs fake doors locally (an HTTP login decoy on port `8080` and an HTTP proxy decoy on port `8081`; FTP on port `21` is turned off to keep things focused).
+2. A test login attempt triggers an event and sends it over a webhook to **Tines**.
+3. **Tines** receives the event (`HTTP 201`) and sends the email alert.
 
 
 > **Current Scope Note:** This lab runs OpenCanary locally on macOS (HTTP decoy on port `8080`, HTTP proxy on port `8081`) and uses a free Tines workspace (which does not include the Cases API), so automated notifications are delivered via **Send Email** rather than Tines Cases.
